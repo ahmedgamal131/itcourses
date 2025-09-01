@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="IT Learning Hub - Master IT Skills with interactive courses" />
+    <meta name="keywords" content="IT, courses, learning, programming, development" />
+    <title>IT Courses Learning Platform</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar" role="navigation" aria-label="Main navigation">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+                <span>IT Learning Hub</span>
+            </div>
+            <ul class="nav-menu" role="menubar">
+                <li role="none"><a href="#home" class="nav-link" role="menuitem">Home</a></li>
+                <li role="none"><a href="#courses" class="nav-link" role="menuitem">Courses</a></li>
+                <li role="none"><a href="#progress" class="nav-link" role="menuitem">Progress</a></li>
+                <li role="none"><a href="#resources" class="nav-link" role="menuitem">Resources</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero" tabindex="-1">
+            <div class="hero-content">
+                <h1>Master IT Skills with Interactive Learning</h1>
+                <p>Comprehensive courses designed for IT professionals and enthusiasts</p>
+                <button class="cta-button" onclick="scrollToSection('courses')" aria-label="Start learning courses">
+                    <i class="fas fa-play" aria-hidden="true"></i> Start Learning
+                </button>
+            </div>
+        </section>
+
+        <!-- Courses Section -->
+        <section id="courses" class="courses-section">
+            <div class="container">
+                <h2>Available IT Courses</h2>
+
+                <!-- Add New Course Form -->
+                <form id="courseForm" class="course-form" novalidate>
+                    <h3>Add New Course</h3>
+
+                    <div class="form-group">
+                        <label for="title">Course Title <span aria-hidden="true">*</span></label>
+                        <input type="text" id="title" name="title" required aria-required="true" placeholder="Enter course title" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="code">Course Code <span aria-hidden="true">*</span></label>
+                        <input type="text" id="code" name="code" required aria-required="true" placeholder="Enter course code" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="short_description">Short Description</label>
+                        <textarea id="short_description" name="short_description" placeholder="Brief description"></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <select id="category" name="category">
+                                <option value="">Select category</option>
+                                <option value="Web Development">Web Development</option>
+                                <option value="Database">Database</option>
+                                <option value="Security">Security</option>
+                                <option value="Cloud">Cloud</option>
+                                <option value="Mobile">Mobile</option>
+                                <option value="Data Science">Data Science</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="level">Level</label>
+                            <select id="level" name="level">
+                                <option value="">Select level</option>
+                                <option value="Beginner">Beginner</option>
+                                <option value="Intermediate">Intermediate</option>
+                                <option value="Advanced">Advanced</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="duration">Duration (hours)</label>
+                        <input type="number" id="duration" name="duration" min="0" placeholder="e.g. 10" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="thumbnail">Thumbnail URL</label>
+                        <input type="url" id="thumbnail" name="thumbnail" placeholder="https://example.com/image.jpg" />
+                        <img id="thumbnailPreview" alt="Thumbnail Preview" style="max-width: 150px; margin-top: 10px; display:none;" />
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Add Course</button>
+                </form>
+
+                <!-- Courses Grid -->
+                <div class="courses-grid" id="coursesGrid" role="list">
+                    <!-- Courses will be dynamically loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Section -->
+        <section id="progress" class="progress-section">
+            <div class="container">
+                <h2>Your Learning Progress</h2>
+                <div class="progress-dashboard" id="progressDashboard">
+                    <!-- Progress will be displayed here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources Section -->
+        <section id="resources" class="resources-section">
+            <div class="container">
+                <h2>Study Resources</h2>
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <i class="fas fa-book" aria-hidden="true"></i>
+                        <h3>Documentation</h3>
+                        <p>Access comprehensive documentation and guides</p>
+                    </div>
+                    <div class="resource-card">
+                        <i class="fas fa-video" aria-hidden="true"></i>
+                        <h3>Video Tutorials</h3>
+                        <p>Watch step-by-step video explanations</p>
+                    </div>
+                    <div class="resource-card">
+                        <i class="fas fa-code" aria-hidden="true"></i>
+                        <h3>Code Examples</h3>
+                        <p>Practice with real-world code samples</p>
+                    </div>
+                    <div class="resource-card">
+                        <i class="fas fa-users" aria-hidden="true"></i>
+                        <h3>Community</h3>
+                        <p>Connect with fellow learners</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Course Modal -->
+    <div id="courseModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc" hidden>
+        <div class="modal-content">
+            <button class="close" aria-label="Close modal">&times;</button>
+            <div id="modalBody">
+                <!-- Course content or edit form will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 IT Learning Hub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
